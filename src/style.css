@@ -1,0 +1,91 @@
+:root {
+  /* Color — panel de instrumentos cálido, no el típico dark+neón */
+  --color-bg: #1C1B1A;
+  --color-surface: #232120;
+  --color-surface-raised: #2B2926;
+  --color-border: #3A3733;
+  --color-border-soft: #2E2C29;
+  --color-text: #EDEAE3;
+  --color-text-muted: #A39C90;
+  --color-text-faint: #706A5F;
+
+  --color-accent: #D4A24C;       /* brass — foco / acción principal */
+  --color-accent-dim: #8C6F38;
+  --color-accent-soft: rgba(212, 162, 76, 0.14);
+
+  --color-channel-whatsapp: #7FA687; /* verde salvia — no neón */
+  --color-channel-email: #6B8CAE;    /* azul pizarra */
+  --color-danger: #C1666B;
+  --color-danger-soft: rgba(193, 102, 107, 0.14);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-panel: 0 1px 0 rgba(255,255,255,0.03) inset, 0 8px 24px rgba(0,0,0,0.28);
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(212,162,76,0.05), transparent 45%),
+    radial-gradient(circle at 90% 15%, rgba(107,140,174,0.05), transparent 40%);
+  background-attachment: fixed;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a { color: inherit; }
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+/* Scrollbar discreto */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
